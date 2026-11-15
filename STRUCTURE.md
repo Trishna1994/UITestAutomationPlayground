@@ -25,15 +25,20 @@ and TestRail case IDs come from tags.
 ├── CLAUDE.md                # Project rules for Claude Code
 │
 ├── product/uitap/           # UI/BDD tests for UI Test Automation Playground
-│   ├── conftest.py          #   product fixtures: product_name, base_url, uitap_config, home_page
+│   ├── conftest.py          #   product fixtures: product_name, base_url, uitap_config, page objects
 │   ├── features/            #   Gherkin
-│   │   └── home.feature     #     @P1 @uitap @uitap_home: page content (@C7), challenge list, challenge links (no @C yet)
-│   ├── steps/home_steps.py  #   @given/@when/@then for the home page and challenge list
+│   │   ├── home.feature     #     @P1 @uitap @uitap_home: page content (@C7), challenge list, challenge links
+│   │   └── text_input.feature #   @P1 @uitap @uitap_text_input: texts + button renamed by typing
+│   ├── steps/               #   @given/@when/@then, one file per page
+│   │   ├── home_steps.py
+│   │   └── text_input_steps.py
 │   ├── pages/               #   Page objects (role/text locators, no element IDs)
 │   │   ├── home_page.py     #     HomePage: heading, quote, challenge list, open_challenge()
-│   │   └── challenge_page.py #    ChallengePage: heading of any challenge page
+│   │   ├── challenge_page.py #    ChallengePage: heading of any challenge page
+│   │   └── text_input_page.py #   TextInputPage: name input, updating button (real key presses)
 │   └── tests/               #   @scenario bindings, one pytest test per scenario
-│       └── test_home.py     #     one feature file per page, one test file per feature
+│       ├── test_home.py     #     one feature file per page, one test file per feature
+│       └── test_text_input.py
 │
 ├── common/
 │   ├── pages/base_page.py   # BasePage: path, open(), wait_for_ready()

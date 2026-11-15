@@ -4,7 +4,8 @@
       "prod": "http://www.uitestingplayground.com"
     },
     "pages": {
-      "home": "/"
+      "home": "/",
+      "text input": "/textinput"
     },
     "home": {
       "challenges": [
@@ -38,6 +39,18 @@
         {"title": "CSS Selectors", "path": "/cssselectors", "description": "Locate elements using various CSS selectors and pierce through nested Shadow DOM"},
         {"title": "Select", "path": "/select", "description": "Handle single-select, multi-select, option text with non-breaking spaces, and regex-based selection"}
       ]
+    },
+    "text_input": {
+      "texts": [
+        "Text Input",
+        "Entering text with physical keyboard can be different from sending DOM events to an element. This page is specifically desined to illustrate this problem. There are cases when attempts to set a text via DOM events lead to nowhere and the only way to proceed is to emulate real keyboard input at OS level.",
+        "Scenario",
+        "Record setting text into the input field and pressing the button.",
+        "Then execute your test to make sure that the button name is changing.",
+        "Playground",
+        "Set New Button Name"
+      ],
+      "place_names": ["Kathmandu", "Pokhara", "Mount Everest", "Rio de Janeiro", "Tokyo"]
     }
   }
 }

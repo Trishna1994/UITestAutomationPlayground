@@ -7,7 +7,7 @@ from urllib.parse import urlparse
 import pytest
 from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import Page, expect
-from pytest_bdd import parsers, then
+from pytest_bdd import parsers, then, when
 
 from product.uitap.pages.challenge_page import ChallengePage
 from product.uitap.pages.home_page import HomePage
@@ -37,6 +37,11 @@ def purpose_text(home_page: HomePage, text: str) -> None:
 @then(parsers.parse('the "{title}" challenge should be listed'))
 def challenge_listed(home_page: HomePage, title: str) -> None:
     expect(home_page.challenge_heading(title)).to_be_visible()
+
+
+@when(parsers.parse('I click on the "{title}" challenge'))
+def click_challenge(home_page: HomePage, title: str) -> None:
+    home_page.open_challenge(title)
 
 
 @then("the challenge list should match the expected challenges")
