@@ -27,9 +27,11 @@ and TestRail case IDs come from tags.
 ├── product/uitap/           # UI/BDD tests for UI Test Automation Playground
 │   ├── conftest.py          #   product fixtures: product_name, base_url, uitap_config, home_page
 │   ├── features/            #   Gherkin
-│   │   └── home.feature     #     @P1 @uitap @uitap_home: page content (@C7) + challenge list (@uitap_challenges, no @C yet)
+│   │   └── home.feature     #     @P1 @uitap @uitap_home: page content (@C7), challenge list, challenge links (no @C yet)
 │   ├── steps/home_steps.py  #   @given/@when/@then for the home page and challenge list
-│   ├── pages/home_page.py   #   HomePage page object (role/text locators, no element IDs)
+│   ├── pages/               #   Page objects (role/text locators, no element IDs)
+│   │   ├── home_page.py     #     HomePage: heading, quote, challenge list, open_challenge()
+│   │   └── challenge_page.py #    ChallengePage: heading of any challenge page
 │   └── tests/               #   @scenario bindings, one pytest test per scenario
 │       └── test_home.py     #     one feature file per page, one test file per feature
 │

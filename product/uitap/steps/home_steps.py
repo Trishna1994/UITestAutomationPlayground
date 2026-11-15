@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
+from urllib.parse import urlparse
+
 import pytest
-from playwright.sync_api import expect
+from playwright.sync_api import Error as PlaywrightError
+from playwright.sync_api import Page, expect
 from pytest_bdd import parsers, then
 
+from product.uitap.pages.challenge_page import ChallengePage
 from product.uitap.pages.home_page import HomePage
 from utilities.test_utils import log_step_result
 
@@ -68,3 +72,40 @@ def challenge_list_matches(request: pytest.FixtureRequest, home_page: HomePage, 
         failures.append(f"On the page but not in config.json: {', '.join(extra)}")
 
     assert not failures, "Challenge list mismatch:\n  " + "\n  ".join(failures)
+
+
+@then("each challenge link should open the page for that challenge")
+def challenge_links_open_matching_pages(
+    request: pytest.FixtureRequest, page: Page, home_page: HomePage, uitap_config: dict
+) -> None:
+    """Clicks every challenge from the home page and checks where it lands.
+
+    For each challenge: the URL path must be the one in config.json, and the page heading
+    must be the challenge title (or its "page_heading" override). One report row each.
+    """
+    challenge_page = ChallengePage(page)
+    failures: list[str] = []
+
+    for position, exp in enumerate(uitap_config["home"]["challenges"], start=1):
+        expected_heading = exp.get("page_heading", exp["title"])
+        problems = []
+        try:
+            home_page.open()
+            home_page.open_challenge(exp["title"])
+            actual_path = urlparse(page.url).path
+            actual_heading = challenge_page.heading_text()
+        except PlaywrightError as error:
+            # Record it and move on, so one broken link doesn't hide the rest.
+            problems.append(f"could not open: {str(error).splitlines()[0]}")
+        else:
+            if actual_path != exp["path"]:
+                problems.append(f'URL is "{actual_path}"')
+            if actual_heading != expected_heading:
+                problems.append(f'page heading is "{actual_heading}"')
+        note = "" if expected_heading == exp["title"] else f'page heading "{expected_heading}"'
+        name = f"{position}. {exp['title']} opens {exp['path']}"
+        log_step_result(request, name, not problems, "; ".join(problems) or note)
+        if problems:
+            failures.append(f"{exp['title']}: " + "; ".join(problems))
+
+    assert not failures, "Challenge links mismatch:\n  " + "\n  ".join(failures)

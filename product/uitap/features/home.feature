@@ -22,3 +22,8 @@ Feature: Home page
   Scenario: Home page lists the expected challenges with their descriptions
     Then the "Dynamic ID" challenge should be listed
     And the challenge list should match the expected challenges
+
+  # Expected path for each challenge lives in config.json -> uitap.home.challenges[].path
+  @uitap_challenges
+  Scenario: Each challenge link opens the page that matches its title
+    Then each challenge link should open the page for that challenge
