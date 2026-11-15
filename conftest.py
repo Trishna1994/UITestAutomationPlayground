@@ -46,6 +46,10 @@ def pytest_addoption(parser: pytest.Parser) -> None:
     group.addoption("--slowmo", type=int, default=0, help="Slow each browser action down by N ms")
 
 
+#: Scenarios tagged @pause_after keep the browser open this long when run with --headed.
+PAUSE_AFTER_SECONDS = 5
+
+
 def pytest_configure(config: pytest.Config) -> None:
     config.stash[metadata_key]["Environment"] = get_test_env()
     config.stash[metadata_key]["Browser"] = config.getoption("--browser-name")
@@ -79,6 +83,9 @@ def page(browser: Browser, base_url: str | None, request: pytest.FixtureRequest)
     page.set_default_timeout(10_000)
     request.node.stash[PAGE_KEY] = page
     yield page
+    wants_pause = request.node.get_closest_marker("pause_after") and request.config.getoption("--headed")
+    if wants_pause and not page.is_closed():
+        page.wait_for_timeout(PAUSE_AFTER_SECONDS * 1000)  # time to look at the result before it closes
     context.close()
 
 
