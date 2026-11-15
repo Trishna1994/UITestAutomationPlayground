@@ -1,0 +1,12 @@
+line-length = 110
+target-version = "py311"
+extend-exclude = [".venv", "test_reports", "screenshots"]
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "PT"]
+ignore = [
+  "F403", "F401",  # conftest star-style plugin loading / re-exports
+]
+
+[lint.per-file-ignores]
+"*/tests/test_*.py" = ["PT"]  # pytest-bdd @scenario bindings have empty bodies

@@ -1,0 +1,103 @@
+"""Root pytest hooks: CLI options, browser/page fixtures, screenshots on failure, report setup."""
+
+from __future__ import annotations
+
+import os
+from datetime import datetime
+from pathlib import Path
+
+import pytest
+from playwright.sync_api import Browser, Page, sync_playwright
+from pytest_metadata.plugin import metadata_key
+
+from utilities.config_loader import get_test_env
+
+ROOT = Path(__file__).parent
+SCREENSHOTS_DIR = ROOT / "screenshots"
+PAGE_KEY = pytest.StashKey[Page]()
+
+
+def _step_modules() -> list[str]:
+    """Every common/steps/*_steps.py and product/<name>/steps/*_steps.py, loaded as plugins."""
+    common = [f"common.steps.{f.stem}" for f in sorted((ROOT / "common" / "steps").glob("*_steps.py"))]
+    products = [
+        f"product.{f.parent.parent.name}.steps.{f.stem}"
+        for f in sorted((ROOT / "product").glob("*/steps/*_steps.py"))
+    ]
+    return common + products
+
+
+pytest_plugins = [
+    "utilities.testrail_tags",
+    "utilities.html_report_utils",
+    *_step_modules(),
+]
+
+
+def pytest_addoption(parser: pytest.Parser) -> None:
+    group = parser.getgroup("browser")
+    group.addoption("--headed", action="store_true", help="Show the browser window")
+    group.addoption(
+        "--browser-name",
+        default=os.getenv("BROWSER", "chromium"),
+        choices=["chromium", "firefox", "webkit"],
+        help="Browser engine (default: chromium, or $BROWSER)",
+    )
+    group.addoption("--slowmo", type=int, default=0, help="Slow each browser action down by N ms")
+
+
+def pytest_configure(config: pytest.Config) -> None:
+    config.stash[metadata_key]["Environment"] = get_test_env()
+    config.stash[metadata_key]["Browser"] = config.getoption("--browser-name")
+
+
+# --- Browser fixtures ------------------------------------------------------------------------
+
+
+@pytest.fixture(scope="session")
+def browser(pytestconfig: pytest.Config) -> Browser:
+    with sync_playwright() as playwright:
+        engine = getattr(playwright, pytestconfig.getoption("--browser-name"))
+        browser = engine.launch(
+            headless=not pytestconfig.getoption("--headed"),
+            slow_mo=pytestconfig.getoption("--slowmo"),
+        )
+        yield browser
+        browser.close()
+
+
+@pytest.fixture
+def base_url() -> str | None:
+    """Overridden in each product's conftest.py with that product's URL for the current env."""
+    return None
+
+
+@pytest.fixture
+def page(browser: Browser, base_url: str | None, request: pytest.FixtureRequest) -> Page:
+    context = browser.new_context(base_url=base_url, viewport={"width": 1440, "height": 900})
+    page = context.new_page()
+    page.set_default_timeout(10_000)
+    request.node.stash[PAGE_KEY] = page
+    yield page
+    context.close()
+
+
+# --- Screenshot on failure ------------------------------------------------------------------
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item: pytest.Item, call: pytest.CallInfo):
+    outcome = yield
+    report = outcome.get_result()
+    if report.when != "call" or not report.failed:
+        return
+    page = item.stash.get(PAGE_KEY, None)
+    if page is None or page.is_closed():
+        return
+    SCREENSHOTS_DIR.mkdir(exist_ok=True)
+    path = SCREENSHOTS_DIR / f"{item.name}_{datetime.now():%Y%m%d_%H%M%S}.png"
+    png = page.screenshot(path=str(path), full_page=True)
+
+    from utilities.html_report_utils import add_screenshot  # imported late: it's a plugin module
+
+    add_screenshot(report, png)

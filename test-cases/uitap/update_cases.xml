@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<sections>
+  <section>
+    <name>Test Cases</name>
+    <cases>
+      <case>
+        <id>C7</id>
+        <title>Home page shows title, quote and site purpose</title>
+        <template>Test Case (Text)</template>
+        <type>Smoke &amp; Sanity</type>
+        <priority>High</priority>
+        <estimate>120</estimate>
+        <custom>
+          <preconds>Any supported browser is open.</preconds>
+          <steps>Step 1 - Open http://www.uitestingplayground.com/.
+Step 2 - Verify the browser tab title is "UI Test Automation Playground".
+Step 3 - Verify the page heading reads "UI Test Automation Playground".
+Step 4 - Verify the quote reads "Quality is not an act, it is a habit."
+Step 5 - Verify the quote author is "Aristotle".
+Step 6 - Verify the yellow notice box reads "The purpose of this website is to provide a platform for sharpening UI test automation skills. Use it to practice with your test automation tool. Use it to learn test automation techniques."</steps>
+          <expected>The home page loads, and the tab title, heading, quote, author and notice text all match the values above exactly.</expected>
+        </custom>
+      </case>
+    </cases>
+  </section>
+</sections>

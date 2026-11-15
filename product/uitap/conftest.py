@@ -1,0 +1,34 @@
+"""UITAP (UI Test Automation Playground) fixtures.
+
+Step modules in product/uitap/steps/ are loaded automatically by the root conftest.py.
+"""
+
+from __future__ import annotations
+
+import pytest
+from playwright.sync_api import Page
+
+from product.uitap.pages.home_page import HomePage
+from utilities.config_loader import get_base_url, get_config
+
+PRODUCT = "uitap"
+
+
+@pytest.fixture
+def product_name() -> str:
+    return PRODUCT
+
+
+@pytest.fixture
+def base_url() -> str:
+    return get_base_url(PRODUCT)
+
+
+@pytest.fixture
+def uitap_config() -> dict:
+    return get_config(PRODUCT)
+
+
+@pytest.fixture
+def home_page(page: Page) -> HomePage:
+    return HomePage(page)

@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<sections>
+  <section>
+    <name>Test Cases</name>
+    <cases>
+      <case>
+        <title>Home page lists all challenges with correct links and descriptions</title>
+        <template>Test Case (Text)</template>
+        <type>Regression</type>
+        <priority>Medium</priority>
+        <estimate>600</estimate>
+        <custom>
+          <preconds>Any supported browser is open.</preconds>
+          <steps>Step 1 - Open http://www.uitestingplayground.com/.
+Step 2 - Scroll to the challenge list below the notice box and verify it shows 29 challenges.
+Step 3 - Verify each challenge below is listed with its link and description (hover a link to see its address):
+
+- Dynamic ID (link: /dynamicid): "Make sure you are not recording dynamic IDs of elements"
+- Class Attribute (link: /classattr): "Check that class attribute based XPath is well formed"
+- Hidden Layers (link: /hiddenlayers): "Verify that your test does not interact with elements invisible because of z-order"
+- Load Delay (link: /loaddelay): "Ensure that a test is capable of waiting for a page to load"
+- AJAX Data (link: /ajax): "Some elements may appear on a page after loading data with AJAX request"
+- Client Side Delay (link: /clientdelay): "Some elements may appear after client-side time consuming JavaScript calculations"
+- Click (link: /click): "Event based click on an element may not always work"
+- Text Input (link: /textinput): "Entering text into an edit field may not have effect"
+- Scrollbars (link: /scrollbars): "Scrolling an element into view may be a tricky task"
+- Dynamic Table (link: /dynamictable): "Verify cell value in a dynamic table"
+- Verify Text (link: /verifytext): "Finding an element by displayed text has nuances"
+- Progress Bar (link: /progressbar): "Follow the progress of a lengthy process and continue upon completion"
+- Visibility (link: /visibility): "Check if element is visible on screen"
+- Sample App (link: /sampleapp): "Demo application with dynamically generated element attributes"
+- Mouse Over (link: /mouseover): "Placing mouse over an element may change DOM and make the element unavailable"
+- Non-Breaking Space (link: /nbsp): "Non-breaking space looks like a normal one on screen. It may lead to confusion when building XPath"
+- Overlapped Element (link: /overlapped): "Make element visible to enter text"
+- Shadow DOM (link: /shadowdom): "Look inside Shadow DOM component"
+- Alerts (link: /alerts): "Accept alerts, confirmations and prompts"
+- File Upload (link: /upload): "Upload files"
+- Animated Button (link: /animation): "Wait for animation to stop before clicking a button"
+- Disabled Input (link: /disabledinput): "Wait for edit field to become enabled"
+- Auto Wait (link: /autowait): "Wait for an element to become interactable"
+- Frames (link: /frames): "Find elements inside nested frames"
+- Geo Location (link: /geolocation): "Handle browser permission prompts for geolocation access"
+- Clear Input (link: /clearinput): "Clear pre-filled text from various types of input controls"
+- Scroll to Click (link: /scrolltoclick): "Scroll elements into view before clicking including nested scroll containers"
+- CSS Selectors (link: /cssselectors): "Locate elements using various CSS selectors and pierce through nested Shadow DOM"
+- Select (link: /select): "Handle single-select, multi-select, option text with non-breaking spaces, and regex-based selection"</steps>
+          <expected>All 29 challenges are listed, starting with Dynamic ID; each links to its page and shows the description above exactly. No extra challenges appear.</expected>
+        </custom>
+      </case>
+    </cases>
+  </section>
+</sections>

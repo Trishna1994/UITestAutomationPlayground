@@ -1,0 +1,43 @@
+{
+  "uitap": {
+    "base_url": {
+      "prod": "http://www.uitestingplayground.com"
+    },
+    "pages": {
+      "home": "/"
+    },
+    "home": {
+      "challenges": [
+        {"title": "Dynamic ID", "description": "Make sure you are not recording dynamic IDs of elements"},
+        {"title": "Class Attribute", "description": "Check that class attribute based XPath is well formed"},
+        {"title": "Hidden Layers", "description": "Verify that your test does not interact with elements invisible because of z-order"},
+        {"title": "Load Delay", "description": "Ensure that a test is capable of waiting for a page to load"},
+        {"title": "AJAX Data", "description": "Some elements may appear on a page after loading data with AJAX request"},
+        {"title": "Client Side Delay", "description": "Some elements may appear after client-side time consuming JavaScript calculations"},
+        {"title": "Click", "description": "Event based click on an element may not always work"},
+        {"title": "Text Input", "description": "Entering text into an edit field may not have effect"},
+        {"title": "Scrollbars", "description": "Scrolling an element into view may be a tricky task"},
+        {"title": "Dynamic Table", "description": "Verify cell value in a dynamic table"},
+        {"title": "Verify Text", "description": "Finding an element by displayed text has nuances"},
+        {"title": "Progress Bar", "description": "Follow the progress of a lengthy process and continue upon completion"},
+        {"title": "Visibility", "description": "Check if element is visible on screen"},
+        {"title": "Sample App", "description": "Demo application with dynamically generated element attributes"},
+        {"title": "Mouse Over", "description": "Placing mouse over an element may change DOM and make the element unavailable"},
+        {"title": "Non-Breaking Space", "description": "Non-breaking space looks like a normal one on screen. It may lead to confusion when building XPath"},
+        {"title": "Overlapped Element", "description": "Make element visible to enter text"},
+        {"title": "Shadow DOM", "description": "Look inside Shadow DOM component"},
+        {"title": "Alerts", "description": "Accept alerts, confirmations and prompts"},
+        {"title": "File Upload", "description": "Upload files"},
+        {"title": "Animated Button", "description": "Wait for animation to stop before clicking a button"},
+        {"title": "Disabled Input", "description": "Wait for edit field to become enabled"},
+        {"title": "Auto Wait", "description": "Wait for an element to become interactable"},
+        {"title": "Frames", "description": "Find elements inside nested frames"},
+        {"title": "Geo Location", "description": "Handle browser permission prompts for geolocation access"},
+        {"title": "Clear Input", "description": "Clear pre-filled text from various types of input controls"},
+        {"title": "Scroll to Click", "description": "Scroll elements into view before clicking including nested scroll containers"},
+        {"title": "CSS Selectors", "description": "Locate elements using various CSS selectors and pierce through nested Shadow DOM"},
+        {"title": "Select", "description": "Handle single-select, multi-select, option text with non-breaking spaces, and regex-based selection"}
+      ]
+    }
+  }
+}
