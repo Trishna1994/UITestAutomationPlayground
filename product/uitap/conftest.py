@@ -9,6 +9,7 @@ import pytest
 from playwright.sync_api import Page
 
 from product.uitap.pages.home_page import HomePage
+from product.uitap.pages.sample_app_page import SampleAppPage
 from product.uitap.pages.text_input_page import TextInputPage
 from utilities.config_loader import get_base_url, get_config
 
@@ -20,7 +21,7 @@ def product_name() -> str:
     return PRODUCT
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def base_url() -> str:
     return get_base_url(PRODUCT)
 
@@ -38,3 +39,8 @@ def home_page(page: Page) -> HomePage:
 @pytest.fixture
 def text_input_page(page: Page) -> TextInputPage:
     return TextInputPage(page)
+
+
+@pytest.fixture
+def sample_app_page(page: Page) -> SampleAppPage:
+    return SampleAppPage(page)
