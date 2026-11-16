@@ -70,17 +70,37 @@ def browser(pytestconfig: pytest.Config) -> Browser:
         browser.close()
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def base_url() -> str | None:
     """Overridden in each product's conftest.py with that product's URL for the current env."""
     return None
 
 
-@pytest.fixture
-def page(browser: Browser, base_url: str | None, request: pytest.FixtureRequest) -> Page:
+def _new_page(browser: Browser, base_url: str | None) -> Page:
     context = browser.new_context(base_url=base_url, viewport={"width": 1440, "height": 900})
     page = context.new_page()
     page.set_default_timeout(10_000)
+    return page
+
+
+@pytest.fixture(scope="module")
+def module_page(browser: Browser, base_url: str | None) -> Page:
+    """One page kept open for every test in a module; used by scenarios tagged @shared_page."""
+    page = _new_page(browser, base_url)
+    yield page
+    page.context.close()
+
+
+@pytest.fixture
+def page(browser: Browser, base_url: str | None, request: pytest.FixtureRequest) -> Page:
+    if request.node.get_closest_marker("shared_page"):
+        # Reuse the module's page: no new browser tab and no reload between scenarios.
+        page = request.getfixturevalue("module_page")
+        request.node.stash[PAGE_KEY] = page
+        yield page
+        return
+    page = _new_page(browser, base_url)
+    context = page.context
     request.node.stash[PAGE_KEY] = page
     yield page
     wants_pause = request.node.get_closest_marker("pause_after") and request.config.getoption("--headed")

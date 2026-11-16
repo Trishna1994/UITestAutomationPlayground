@@ -5,7 +5,8 @@
     },
     "pages": {
       "home": "/",
-      "text input": "/textinput"
+      "text input": "/textinput",
+      "sample app": "/sampleapp"
     },
     "home": {
       "challenges": [
@@ -51,6 +52,12 @@
         "Set New Button Name"
       ],
       "place_names": ["Kathmandu", "Pokhara", "Mount Everest", "Rio de Janeiro", "Tokyo"]
+    },
+    "sample_app": {
+      "texts": [
+        "Sample App",
+        "Fill in and submit the form. For successfull login use any non-empty user name and `pwd` as password."
+      ]
     }
   }
 }
