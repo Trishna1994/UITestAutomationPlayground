@@ -8,6 +8,7 @@ from __future__ import annotations
 import pytest
 from playwright.sync_api import Page
 
+from product.uitap.pages.file_upload_page import FileUploadPage
 from product.uitap.pages.home_page import HomePage
 from product.uitap.pages.sample_app_page import SampleAppPage
 from product.uitap.pages.text_input_page import TextInputPage
@@ -44,3 +45,8 @@ def text_input_page(page: Page) -> TextInputPage:
 @pytest.fixture
 def sample_app_page(page: Page) -> SampleAppPage:
     return SampleAppPage(page)
+
+
+@pytest.fixture
+def file_upload_page(page: Page) -> FileUploadPage:
+    return FileUploadPage(page)
