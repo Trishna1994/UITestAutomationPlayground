@@ -32,6 +32,42 @@ ruff check . && ruff format .               # lint / format
 Reports: `test_reports/report.html` (Gherkin steps + per-check PASS/FAIL rows, TestRail IDs,
 screenshot on failure) and `test_reports/junit.xml` (with `testrail_case_id` properties).
 
+## TestRail results
+
+Tests tagged `@C<id>` post their result to that TestRail case. Untagged tests are skipped.
+
+1. Fill in the `TESTRAIL_*` settings in `.env` (see `.env.example`). The API key comes from TestRail → My Settings → API Keys.
+2. Run with `--testrail`. A new run is created and one result is posted per case:
+   ```bash
+   pytest -m uitap --testrail                                  # run "Automated run <date time>"
+   pytest -m uitap --testrail --testrail-run-name "Nightly"
+   pytest -m uitap --testrail --testrail-run-id 42             # add to an existing run
+   python -m utilities.testrail_reporter --dry-run             # show what the last run would send
+   ```
+
+Status mapping: passed → Passed, failed or error → Failed, xfail (known issue) → Failed with a
+"known issue" comment (change it with `TESTRAIL_XFAIL_STATUS=blocked` or `passed`), skipped → not sent.
+In a Scenario Outline, put the `@C` tag on each `Examples:` block so every row has its own case.
+
+### Screenshots
+
+Failed and xfail (known issue) tests save a full-page screenshot to `screenshots/` and the HTML report.
+With `--testrail`, each screenshot is also attached to that case's result in the run (open the result
+in TestRail to see it). Set `TESTRAIL_SCREENSHOTS` in `.env` to choose which results get one:
+`failures` (default: failed and xfail tests), `all` (every test, including passed), or `false` (none).
+
+Running locally, end to end:
+
+```bash
+cp .env.example .env                                  # once: fill in TESTRAIL_URL, _USER, _API_KEY
+.venv/bin/pytest --headed --testrail                  # run, post results + screenshots to a new run
+.venv/bin/python -m utilities.testrail_reporter --dry-run   # preview: results and screenshots, nothing sent
+.venv/bin/python -m utilities.testrail_reporter --run-id 3  # re-send the last run's results to run R3
+```
+
+On macOS with Python from python.org, run `Install Certificates.command` (in `/Applications/Python 3.x/`)
+once; without it the upload fails with `CERTIFICATE_VERIFY_FAILED`.
+
 ## Layout
 
 ```

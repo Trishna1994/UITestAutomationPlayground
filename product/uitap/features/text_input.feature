@@ -5,7 +5,7 @@ Feature: Text Input challenge
   So that I can check the button's name changes to what I typed
 
   # Expected page texts and the place names to type live in config.json -> uitap.text_input
-  @uitap_smoke
+  @uitap_smoke @C14
   Scenario: Button name changes to the text typed into the input box
     Given the application is available
     When I open the "Home" page

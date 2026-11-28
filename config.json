@@ -7,7 +7,8 @@
       "home": "/",
       "text input": "/textinput",
       "sample app": "/sampleapp",
-      "file upload": "/upload"
+      "file upload": "/upload",
+      "disabled input": "/disabledinput"
     },
     "home": {
       "challenges": [
@@ -69,7 +70,29 @@
         "Attach a file using `Browse files` button",
         "Playground"
       ],
-      "sample_file": "test-data/uitap/sample.pdf"
+      "sample_files": {
+        "PDF": "test-data/uitap/sample.pdf",
+        "DOCX": "test-data/uitap/sample.docx",
+        "PPTX": "test-data/uitap/sample.pptx",
+        "TXT": "test-data/uitap/sample.txt",
+        "XLSX": "test-data/uitap/sample.xlsx"
+      },
+      "unsupported_files": {
+        "PNG": "test-data/uitap/sample.png",
+        "JPG": "test-data/uitap/sample.jpg",
+        "CSV": "test-data/uitap/sample.csv"
+      }
+    },
+    "disabled_input": {
+      "texts": [
+        "Disabled Input",
+        "Sometimes elements become enabled after some time they are rendered on the page. A test should be able to wait for an element to become enabled.",
+        "Scenario",
+        "Record button click. Also record text input into an edit field.",
+        "Make a test that enters text as soon as the edit field becomes enabled.",
+        "Playground"
+      ],
+      "place_names": ["Kathmandu", "Pokhara", "Mount Everest", "Rio de Janeiro", "Tokyo"]
     }
   }
 }

@@ -1,0 +1,187 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<sections>
+  <section>
+    <name>Test Cases</name>
+    <cases>
+      <case>
+        <title>File Upload page shows its texts and a PDF file uploads with the Browse files button</title>
+        <template>Test Case (Text)</template>
+        <type>Smoke &amp; Sanity</type>
+        <priority>High</priority>
+        <estimate>180</estimate>
+        <custom>
+          <preconds>The sample files from the project folder test-data/uitap (sample.pdf, sample.docx, sample.pptx, sample.txt, sample.xlsx, sample.png, sample.jpg, sample.csv) are saved on the tester's computer.</preconds>
+          <steps>Step 1 - Open http://www.uitestingplayground.com/.
+Step 2 - Click the "File Upload" challenge link and verify the page /upload opens.
+Step 3 - Verify the page heading reads "File Upload".
+Step 4 - Verify the description reads "Modern web applications often include file upload functionality, enabling users to easily share and manage documents, images, and other types of files directly from their devices, enhancing user interaction and content management."
+Step 5 - Verify the Scenario list shows "Attach a file via drag&amp;drop." and "Attach a file using `Browse files` button".
+Step 6 - Verify the Playground shows a dashed upload box with "Drag and drop your files here", "Limit 15MB per file. Supported files: .PDF, .DOCX, .PPTX, .TXT, .XLSX" and a "Browse files" button.
+Step 7 - Click "Browse files" in the upload box, then select sample.pdf in the file dialog.
+Step 8 - Verify the upload box lists "sample.pdf" and shows "1 file(s) selected".</steps>
+          <expected>The File Upload page shows all expected texts, and sample.pdf is listed in the upload box with the message "1 file(s) selected".</expected>
+        </custom>
+      </case>
+      <case>
+        <title>File Upload accepts a DOCX file with the Browse files button</title>
+        <template>Test Case (Text)</template>
+        <type>Functional</type>
+        <priority>Medium</priority>
+        <estimate>120</estimate>
+        <custom>
+          <preconds>The sample files from the project folder test-data/uitap (sample.pdf, sample.docx, sample.pptx, sample.txt, sample.xlsx, sample.png, sample.jpg, sample.csv) are saved on the tester's computer.</preconds>
+          <steps>Step 1 - Open http://www.uitestingplayground.com/.
+Step 2 - Click the "File Upload" challenge link and verify the page /upload opens.
+Step 3 - Click "Browse files" in the upload box, then select sample.docx in the file dialog.
+Step 4 - Verify the upload box lists "sample.docx" and shows "1 file(s) selected".</steps>
+          <expected>sample.docx is listed in the upload box with the message "1 file(s) selected".</expected>
+        </custom>
+      </case>
+      <case>
+        <title>File Upload accepts a PPTX file with the Browse files button</title>
+        <template>Test Case (Text)</template>
+        <type>Functional</type>
+        <priority>Medium</priority>
+        <estimate>120</estimate>
+        <custom>
+          <preconds>The sample files from the project folder test-data/uitap (sample.pdf, sample.docx, sample.pptx, sample.txt, sample.xlsx, sample.png, sample.jpg, sample.csv) are saved on the tester's computer.</preconds>
+          <steps>Step 1 - Open http://www.uitestingplayground.com/.
+Step 2 - Click the "File Upload" challenge link and verify the page /upload opens.
+Step 3 - Click "Browse files" in the upload box, then select sample.pptx in the file dialog.
+Step 4 - Verify the upload box lists "sample.pptx" and shows "1 file(s) selected".</steps>
+          <expected>sample.pptx is listed in the upload box with the message "1 file(s) selected".</expected>
+        </custom>
+      </case>
+      <case>
+        <title>File Upload accepts a TXT file with the Browse files button</title>
+        <template>Test Case (Text)</template>
+        <type>Functional</type>
+        <priority>Medium</priority>
+        <estimate>120</estimate>
+        <custom>
+          <preconds>The sample files from the project folder test-data/uitap (sample.pdf, sample.docx, sample.pptx, sample.txt, sample.xlsx, sample.png, sample.jpg, sample.csv) are saved on the tester's computer.</preconds>
+          <steps>Step 1 - Open http://www.uitestingplayground.com/.
+Step 2 - Click the "File Upload" challenge link and verify the page /upload opens.
+Step 3 - Click "Browse files" in the upload box, then select sample.txt in the file dialog.
+Step 4 - Verify the upload box lists "sample.txt" and shows "1 file(s) selected".</steps>
+          <expected>sample.txt is listed in the upload box with the message "1 file(s) selected".</expected>
+        </custom>
+      </case>
+      <case>
+        <title>File Upload accepts a XLSX file with the Browse files button</title>
+        <template>Test Case (Text)</template>
+        <type>Functional</type>
+        <priority>Medium</priority>
+        <estimate>120</estimate>
+        <custom>
+          <preconds>The sample files from the project folder test-data/uitap (sample.pdf, sample.docx, sample.pptx, sample.txt, sample.xlsx, sample.png, sample.jpg, sample.csv) are saved on the tester's computer.</preconds>
+          <steps>Step 1 - Open http://www.uitestingplayground.com/.
+Step 2 - Click the "File Upload" challenge link and verify the page /upload opens.
+Step 3 - Click "Browse files" in the upload box, then select sample.xlsx in the file dialog.
+Step 4 - Verify the upload box lists "sample.xlsx" and shows "1 file(s) selected".</steps>
+          <expected>sample.xlsx is listed in the upload box with the message "1 file(s) selected".</expected>
+        </custom>
+      </case>
+      <case>
+        <title>File Upload rejects an unsupported PNG file</title>
+        <template>Test Case (Text)</template>
+        <type>Functional</type>
+        <priority>Medium</priority>
+        <estimate>120</estimate>
+        <custom>
+          <preconds>The sample files from the project folder test-data/uitap (sample.pdf, sample.docx, sample.pptx, sample.txt, sample.xlsx, sample.png, sample.jpg, sample.csv) are saved on the tester's computer.</preconds>
+          <steps>Step 1 - Open http://www.uitestingplayground.com/.
+Step 2 - Click the "File Upload" challenge link and verify the page /upload opens.
+Step 3 - Click "Browse files" in the upload box.
+Step 4 - In the file dialog, change the file type filter to "All Files" if needed, then select sample.png.
+Step 5 - Verify the upload box does not list "sample.png" and does not show "1 file(s) selected".</steps>
+          <expected>sample.png is not attached: it is not listed in the upload box and no "file(s) selected" message appears.</expected>
+        </custom>
+      </case>
+      <case>
+        <title>File Upload rejects an unsupported JPG file</title>
+        <template>Test Case (Text)</template>
+        <type>Functional</type>
+        <priority>Medium</priority>
+        <estimate>120</estimate>
+        <custom>
+          <preconds>The sample files from the project folder test-data/uitap (sample.pdf, sample.docx, sample.pptx, sample.txt, sample.xlsx, sample.png, sample.jpg, sample.csv) are saved on the tester's computer.</preconds>
+          <steps>Step 1 - Open http://www.uitestingplayground.com/.
+Step 2 - Click the "File Upload" challenge link and verify the page /upload opens.
+Step 3 - Click "Browse files" in the upload box.
+Step 4 - In the file dialog, change the file type filter to "All Files" if needed, then select sample.jpg.
+Step 5 - Verify the upload box does not list "sample.jpg" and does not show "1 file(s) selected".</steps>
+          <expected>sample.jpg is not attached: it is not listed in the upload box and no "file(s) selected" message appears.</expected>
+        </custom>
+      </case>
+      <case>
+        <title>File Upload rejects an unsupported CSV file</title>
+        <template>Test Case (Text)</template>
+        <type>Functional</type>
+        <priority>Medium</priority>
+        <estimate>120</estimate>
+        <custom>
+          <preconds>The sample files from the project folder test-data/uitap (sample.pdf, sample.docx, sample.pptx, sample.txt, sample.xlsx, sample.png, sample.jpg, sample.csv) are saved on the tester's computer.</preconds>
+          <steps>Step 1 - Open http://www.uitestingplayground.com/.
+Step 2 - Click the "File Upload" challenge link and verify the page /upload opens.
+Step 3 - Click "Browse files" in the upload box.
+Step 4 - In the file dialog, change the file type filter to "All Files" if needed, then select sample.csv.
+Step 5 - Verify the upload box does not list "sample.csv" and does not show "1 file(s) selected".</steps>
+          <expected>sample.csv is not attached: it is not listed in the upload box and no "file(s) selected" message appears.</expected>
+        </custom>
+      </case>
+      <case>
+        <title>File Upload accepts a PDF file dropped onto the upload box</title>
+        <template>Test Case (Text)</template>
+        <type>Functional</type>
+        <priority>High</priority>
+        <estimate>120</estimate>
+        <custom>
+          <preconds>The sample files from the project folder test-data/uitap (sample.pdf, sample.docx, sample.pptx, sample.txt, sample.xlsx, sample.png, sample.jpg, sample.csv) are saved on the tester's computer.</preconds>
+          <steps>Step 1 - Open http://www.uitestingplayground.com/.
+Step 2 - Click the "File Upload" challenge link and verify the page /upload opens.
+Step 3 - Drag sample.pdf from the computer's file browser and drop it onto the dashed upload box.
+Step 4 - Verify the upload box lists "sample.pdf" and shows "1 file(s) selected".</steps>
+          <expected>sample.pdf is listed in the upload box with the message "1 file(s) selected".</expected>
+        </custom>
+      </case>
+      <case>
+        <title>Disabled Input accepts text as soon as the edit field becomes enabled</title>
+        <template>Test Case (Text)</template>
+        <type>Smoke &amp; Sanity</type>
+        <priority>High</priority>
+        <estimate>180</estimate>
+        <custom>
+          <preconds>Any supported browser is open.</preconds>
+          <steps>Step 1 - Open http://www.uitestingplayground.com/.
+Step 2 - Click the "Disabled Input" challenge link and verify the page /disabledinput opens.
+Step 3 - Verify the page heading reads "Disabled Input" and the description reads "Sometimes elements become enabled after some time they are rendered on the page. A test should be able to wait for an element to become enabled."
+Step 4 - Verify the Scenario list shows "Record button click. Also record text input into an edit field." and "Make a test that enters text as soon as the edit field becomes enabled."
+Step 5 - Verify the edit field with placeholder "Change me..." is enabled.
+Step 6 - Click "Enable Edit Field with 5 seconds delay" and verify the edit field becomes disabled and the status reads "Input Disabled...".
+Step 7 - Wait until the edit field becomes enabled (about 5 seconds) and verify the status reads "Input Enabled...".
+Step 8 - Type "Kathmandu" into the edit field and press Tab.
+Step 9 - Verify the edit field shows "Kathmandu" and the status reads "Value changed to: Kathmandu".</steps>
+          <expected>The edit field is disabled for about 5 seconds after the button click, then accepts "Kathmandu", and the status reads "Value changed to: Kathmandu".</expected>
+        </custom>
+      </case>
+      <case>
+        <title>Disabled Input edit field does not accept text while it is disabled</title>
+        <template>Test Case (Text)</template>
+        <type>Functional</type>
+        <priority>Medium</priority>
+        <estimate>120</estimate>
+        <custom>
+          <preconds>Any supported browser is open.</preconds>
+          <steps>Step 1 - Open http://www.uitestingplayground.com/.
+Step 2 - Click the "Disabled Input" challenge link and verify the page /disabledinput opens.
+Step 3 - Click "Enable Edit Field with 5 seconds delay" and verify the status reads "Input Disabled...".
+Step 4 - Immediately click the edit field and type "Tokyo" while the status still reads "Input Disabled...".
+Step 5 - Verify the edit field stays empty and the status still reads "Input Disabled...".
+Step 6 - Wait until the status reads "Input Enabled..." and verify the edit field is still empty.</steps>
+          <expected>No text can be entered while the edit field is disabled; the field stays empty and the status shows "Input Disabled..." and then "Input Enabled...".</expected>
+        </custom>
+      </case>
+    </cases>
+  </section>
+</sections>

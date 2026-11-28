@@ -47,6 +47,156 @@ Step 3 - Verify each challenge below is listed with its link and description (ho
           <expected>All 29 challenges are listed, starting with Dynamic ID; each links to its page and shows the description above exactly. No extra challenges appear.</expected>
         </custom>
       </case>
+      <case>
+        <title>Text Input button name changes to the text typed into the input box</title>
+        <template>Test Case (Text)</template>
+        <type>Smoke &amp; Sanity</type>
+        <priority>High</priority>
+        <estimate>180</estimate>
+        <custom>
+          <preconds>Any supported browser is open. Use a physical keyboard to type; do not paste the text.</preconds>
+          <steps>Step 1 - Open http://www.uitestingplayground.com/.
+Step 2 - Click the "Text Input" challenge link.
+Step 3 - Verify the page heading reads "Text Input".
+Step 4 - Verify the page shows the description "Entering text with physical keyboard can be different from sending DOM events to an element. This page is specifically desined to illustrate this problem. There are cases when attempts to set a text via DOM events lead to nowhere and the only way to proceed is to emulate real keyboard input at OS level."
+Step 5 - Verify the Scenario section shows "Record setting text into the input field and pressing the button." and "Then execute your test to make sure that the button name is changing."
+Step 6 - Verify the Playground section shows the label "Set New Button Name" and a button named "Button That Should Change it's Name Based on Input Value".
+Step 7 - Click the "Set New Button Name" input box and type "Kathmandu" (or another place: "Pokhara", "Mount Everest", "Rio de Janeiro", "Tokyo").
+Step 8 - Click the "Button That Should Change it's Name Based on Input Value" button.</steps>
+          <expected>The Text Input page shows all the texts above, and after the click the button's name changes to exactly the typed place name (e.g. "Kathmandu").</expected>
+        </custom>
+      </case>
+      <case>
+        <title>Sample App page shows the login form with the user logged out</title>
+        <template>Test Case (Text)</template>
+        <type>Smoke &amp; Sanity</type>
+        <priority>High</priority>
+        <estimate>120</estimate>
+        <custom>
+          <preconds>Any supported browser is open.</preconds>
+          <steps>Step 1 - Open http://www.uitestingplayground.com/.
+Step 2 - Click the "Sample App" challenge link.
+Step 3 - Verify the page heading reads "Sample App".
+Step 4 - Verify the instructions read "Fill in and submit the form. For successfull login use any non-empty user name and `pwd` as password."
+Step 5 - Verify the login status reads "User logged out."
+Step 6 - Verify the button reads "Log In" and the User Name and Password fields are empty.</steps>
+          <expected>The Sample App page opens with the login form, the user is shown as logged out, and both fields are empty.</expected>
+        </custom>
+      </case>
+      <case>
+        <title>User logs in with a non-empty user name and the password "pwd"</title>
+        <template>Test Case (Text)</template>
+        <type>Smoke &amp; Sanity</type>
+        <priority>Critical</priority>
+        <estimate>120</estimate>
+        <custom>
+          <preconds>Any supported browser is open.</preconds>
+          <steps>Step 1 - Open http://www.uitestingplayground.com/.
+Step 2 - Click the "Sample App" challenge link.
+Step 3 - Enter "Kathmandu" in the User Name field.
+Step 4 - Enter "pwd" in the Password field.
+Step 5 - Click the "Log In" button.</steps>
+          <expected>The login status changes to "Welcome, Kathmandu!" and the button changes to "Log Out".</expected>
+        </custom>
+      </case>
+      <case>
+        <title>User logs out after logging in</title>
+        <template>Test Case (Text)</template>
+        <type>Smoke &amp; Sanity</type>
+        <priority>High</priority>
+        <estimate>120</estimate>
+        <custom>
+          <preconds>Any supported browser is open.</preconds>
+          <steps>Step 1 - Open http://www.uitestingplayground.com/.
+Step 2 - Click the "Sample App" challenge link.
+Step 3 - Enter "Kathmandu" in the User Name field.
+Step 4 - Enter "pwd" in the Password field.
+Step 5 - Click the "Log In" button.
+Step 6 - Verify the login status reads "Welcome, Kathmandu!".
+Step 7 - Click the "Log Out" button.</steps>
+          <expected>The login status returns to "User logged out.", the button changes back to "Log In", and both fields are cleared.</expected>
+        </custom>
+      </case>
+      <case>
+        <title>Login is rejected with a wrong password</title>
+        <template>Test Case (Text)</template>
+        <type>Functional</type>
+        <priority>High</priority>
+        <estimate>120</estimate>
+        <custom>
+          <preconds>Any supported browser is open.</preconds>
+          <steps>Step 1 - Open http://www.uitestingplayground.com/.
+Step 2 - Click the "Sample App" challenge link.
+Step 3 - Enter "Kathmandu" in the User Name field.
+Step 4 - Enter "wrong" in the Password field.
+Step 5 - Click the "Log In" button.</steps>
+          <expected>The login status shows "Invalid username/password", the button stays "Log In", and both fields are cleared.</expected>
+        </custom>
+      </case>
+      <case>
+        <title>Login is rejected when the password has the wrong case</title>
+        <template>Test Case (Text)</template>
+        <type>Functional</type>
+        <priority>Medium</priority>
+        <estimate>120</estimate>
+        <custom>
+          <preconds>Any supported browser is open.</preconds>
+          <steps>Step 1 - Open http://www.uitestingplayground.com/.
+Step 2 - Click the "Sample App" challenge link.
+Step 3 - Enter "Kathmandu" in the User Name field.
+Step 4 - Enter "PWD" in the Password field.
+Step 5 - Click the "Log In" button.</steps>
+          <expected>The login status shows "Invalid username/password", the button stays "Log In", and both fields are cleared.</expected>
+        </custom>
+      </case>
+      <case>
+        <title>Login is rejected when the password is empty</title>
+        <template>Test Case (Text)</template>
+        <type>Functional</type>
+        <priority>High</priority>
+        <estimate>120</estimate>
+        <custom>
+          <preconds>Any supported browser is open.</preconds>
+          <steps>Step 1 - Open http://www.uitestingplayground.com/.
+Step 2 - Click the "Sample App" challenge link.
+Step 3 - Enter "Kathmandu" in the User Name field.
+Step 4 - Leave the Password field empty.
+Step 5 - Click the "Log In" button.</steps>
+          <expected>The login status shows "Invalid username/password", the button stays "Log In", and both fields are cleared.</expected>
+        </custom>
+      </case>
+      <case>
+        <title>Login is rejected when the user name is empty</title>
+        <template>Test Case (Text)</template>
+        <type>Functional</type>
+        <priority>High</priority>
+        <estimate>120</estimate>
+        <custom>
+          <preconds>Any supported browser is open.</preconds>
+          <steps>Step 1 - Open http://www.uitestingplayground.com/.
+Step 2 - Click the "Sample App" challenge link.
+Step 3 - Leave the User Name field empty.
+Step 4 - Enter "pwd" in the Password field.
+Step 5 - Click the "Log In" button.</steps>
+          <expected>The login status shows "Invalid username/password", the button stays "Log In", and both fields are cleared.</expected>
+        </custom>
+      </case>
+      <case>
+        <title>Login is rejected when user name and password are both empty</title>
+        <template>Test Case (Text)</template>
+        <type>Functional</type>
+        <priority>Medium</priority>
+        <estimate>120</estimate>
+        <custom>
+          <preconds>Any supported browser is open.</preconds>
+          <steps>Step 1 - Open http://www.uitestingplayground.com/.
+Step 2 - Click the "Sample App" challenge link.
+Step 3 - Leave the User Name field empty.
+Step 4 - Leave the Password field empty.
+Step 5 - Click the "Log In" button.</steps>
+          <expected>The login status shows "Invalid username/password", the button stays "Log In", and both fields are cleared.</expected>
+        </custom>
+      </case>
     </cases>
   </section>
 </sections>
