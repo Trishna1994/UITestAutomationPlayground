@@ -13,20 +13,20 @@ Feature: Sample App challenge
     And the Sample App page is open with the user logged out
     Then I should be on the "Sample App" page
 
-  @uitap_smoke
+  @uitap_smoke @C15
   Scenario: Sample App page shows the login form with the user logged out
     Then the Sample App page should show the expected texts
     And the login status should be "User logged out."
     And the login button should be "Log In"
     And the user name and password fields should be empty
 
-  @uitap_smoke
+  @uitap_smoke @C16
   Scenario: User logs in with a non-empty user name and the password "pwd"
     When I log in with user name "Kathmandu" and password "pwd"
     Then the login status should be "Welcome, Kathmandu!"
     And the login button should be "Log Out"
 
-  @uitap_smoke @uitap_sample_app_logout
+  @uitap_smoke @uitap_sample_app_logout @C17
   Scenario: User logs out after logging in
     When I log in with user name "Kathmandu" and password "pwd"
     And I click the login button
@@ -41,10 +41,27 @@ Feature: Sample App challenge
     And the login button should be "Log In"
     And the user name and password fields should be empty
 
-    Examples:
+    @C18
+    Examples: wrong password
       | case             | user name | password |
       | wrong password   | Kathmandu | wrong    |
+
+    @C19
+    Examples: password with the wrong case
+      | case             | user name | password |
       | password case    | Kathmandu | PWD      |
+
+    @C20
+    Examples: empty password
+      | case             | user name | password |
       | empty password   | Kathmandu |          |
+
+    @C21
+    Examples: empty user name
+      | case             | user name | password |
       | empty user name  |           | pwd      |
+
+    @C22
+    Examples: user name and password both empty
+      | case             | user name | password |
       | both empty       |           |          |

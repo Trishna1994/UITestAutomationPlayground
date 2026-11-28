@@ -114,9 +114,13 @@ def page(browser: Browser, base_url: str | None, request: pytest.FixtureRequest)
 
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item: pytest.Item, call: pytest.CallInfo):
+    """Screenshot failed and xfailed (known issue) tests; with TESTRAIL_SCREENSHOTS=all, passed tests
+    too. The path goes into junit.xml as the testrail_screenshot property, so the TestRail reporter
+    can attach it to the result."""
     outcome = yield
     report = outcome.get_result()
-    if report.when != "call" or not report.failed:
+    every_test = os.getenv("TESTRAIL_SCREENSHOTS", "").strip().lower() == "all"
+    if report.when != "call" or not (report.failed or hasattr(report, "wasxfail") or every_test):
         return
     page = item.stash.get(PAGE_KEY, None)
     if page is None or page.is_closed():
@@ -124,6 +128,7 @@ def pytest_runtest_makereport(item: pytest.Item, call: pytest.CallInfo):
     SCREENSHOTS_DIR.mkdir(exist_ok=True)
     path = SCREENSHOTS_DIR / f"{item.name}_{datetime.now():%Y%m%d_%H%M%S}.png"
     png = page.screenshot(path=str(path), full_page=True)
+    item.user_properties.append(("testrail_screenshot", path.relative_to(ROOT).as_posix()))
 
     from utilities.html_report_utils import add_screenshot  # imported late: it's a plugin module
 
